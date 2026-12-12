@@ -799,11 +799,12 @@ main { counter-reset: sec; }
     gap: 8px;
 }
 
-.lightbox-panel .lightbox-credit { font-size: 0.9rem; margin-bottom: 20px; }
-.lightbox-credit a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.lightbox-credit a:hover { color: var(--coral-ink); }
-.collab-note { margin-top: 48px; color: var(--text-dim); font-size: 0.9rem; }
-.collab-note a { color: var(--coral); }
+/* Collaborator credit: quiet icon + muted label, with the name as the one strong, underlined element. */
+.lightbox-credit { display: flex; align-items: center; gap: 10px; margin: 4px 0 22px; padding: 14px 0; border-top: 1px solid rgba(28, 24, 17, 0.14); border-bottom: 1px solid rgba(28, 24, 17, 0.14); font-size: 0.92rem; color: #5d5545; }
+.lightbox-credit[hidden] { display: none; }
+.lightbox-credit svg { flex: none; color: var(--coral-ink); }
+.lightbox-credit a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--coral-ink); text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: color 0.2s ease; }
+.lightbox-credit a:hover, .lightbox-credit a:focus-visible { color: var(--coral-ink); }
 .lightbox-tags span {
     background: rgba(28, 24, 17, 0.08);
     border-radius: 100px;

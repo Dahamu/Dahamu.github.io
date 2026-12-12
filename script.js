@@ -193,6 +193,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxDesc = document.getElementById('lightboxDesc');
   const lightboxTags = document.getElementById('lightboxTags');
   const lightboxCredit = document.getElementById('lightboxCredit');
+  const lightboxCreditLink = document.getElementById('lightboxCreditLink');
 
   // Background landmarks to fully disable while the lightbox is open.
   // aria-hidden alone only hides these from screen readers — the
@@ -322,16 +323,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (lightboxTitle) lightboxTitle.textContent = card.dataset.title || '';
     if (lightboxDesc) lightboxDesc.textContent = card.dataset.desc || '';
     // Optional collaborator credit: data-credit-name + data-credit-url (https only).
-    if (lightboxCredit) {
+    if (lightboxCredit && lightboxCreditLink) {
       const name = card.dataset.creditName, url = card.dataset.creditUrl;
-      lightboxCredit.textContent = '';
       if (name && /^https?:\/\//.test(url || '')) {
-        const a = document.createElement('a');
-        a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = name;
-        lightboxCredit.append('In collaboration with ', a);
+        lightboxCreditLink.textContent = name;
+        lightboxCreditLink.href = url;
         lightboxCredit.hidden = false;
       } else {
         lightboxCredit.hidden = true;
+        lightboxCreditLink.removeAttribute('href');
+        lightboxCreditLink.textContent = '';
       }
     }
     if (lightboxTags) {
